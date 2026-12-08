@@ -1,14 +1,26 @@
 import { Model, Provider } from "@opencode/plugin"
 
-export const providerID = Provider.ID.make("kasracode")
-export const baseURL = "https://yara.kasracloud.ir/v1"
 export const chatPackage = "@opencode/ai/providers/openai-compatible"
+export const providers = [
+  {
+    id: Provider.ID.make("kasracode"),
+    name: "KasraCode",
+    baseURL: "https://code.kasracloud.ir/v1",
+    apiKeyEnv: "KASRA_API_KEY",
+  },
+  {
+    id: Provider.ID.make("kasrayara"),
+    name: "KasraYara",
+    baseURL: "https://yara.kasracloud.ir/v1",
+    apiKeyEnv: "KASRA_YARA_API_KEY",
+  },
+]
 
 const positive = n => Number.isSafeInteger(n) && n > 0
 const strings = xs => Array.isArray(xs) ? xs.filter(x => typeof x === "string" && x.length) : []
 const price = n => Number.isFinite(n) && n >= 0
 
-export function parseCatalog(payload) {
+export function parseCatalog(payload, providerID) {
   if (!Array.isArray(payload?.data)) throw new Error("Missing model list")
   const models = new Map()
   for (const row of payload.data) {
