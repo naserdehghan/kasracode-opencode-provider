@@ -1,7 +1,7 @@
 import { Model, Provider } from "@opencode/plugin"
 
 export const providerID = Provider.ID.make("kasracode")
-export const baseURL = "https://code.kasracloud.ir/v1"
+export const baseURL = "https://yara.kasracloud.ir/v1"
 export const chatPackage = "@opencode/ai/providers/openai-compatible"
 
 const positive = n => Number.isSafeInteger(n) && n > 0

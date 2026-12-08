@@ -1,6 +1,6 @@
 # KasraCode for OpenCode V2
 
-This server plugin discovers the models available to your KasraCode account at `https://code.kasracloud.ir/v1/models`. It targets OpenCode 2.3.2.
+This server plugin discovers the models available to your KasraCode account at `https://yara.kasracloud.ir/v1/models`. It targets OpenCode 2.3.2.
 
 1. Install the plugin globally with the OpenCode CLI:
 
